@@ -1,0 +1,199 @@
+/* ============================================================
+   HAAREKSPERTEN — Global Styles v3
+   Warm cream / beige palette · Dark olive green CTAs
+   Headings: Montserrat   Body: Outfit
+   ============================================================ */
+
+:root {
+  /* ── Core palette ── */
+  --cream:        #EEECE4;   /* main page background */
+  --cream-dark:   #E5E1D6;   /* navbar, subtle sections */
+  --white:        #FFFFFF;
+  --off-white:    #F9F8F5;   /* card fills */
+
+  --text-heading: #2D2820;   /* dark warm brown */
+  --text-body:    #4A4438;   /* body copy */
+  --text-muted:   #7A6E62;   /* secondary / muted */
+
+  --olive:        #3D4F2A;   /* CTA buttons */
+  --olive-hover:  #2E3D1E;
+  --olive-light:  #EDF0E8;   /* olive tint backgrounds */
+
+  --gold:         #9B8B5A;   /* stars, icons, accents */
+  --gold-light:   #B8A06A;
+  --beige:        #DDD1C1;   /* CTA banner background */
+
+  --border:       #DDD8CE;   /* card borders, dividers */
+  --border-dark:  #C8C2B4;
+
+  /* ── Typography ── */
+  --font-heading: 'Montserrat', sans-serif;
+  --font-body:    'Outfit', sans-serif;
+
+  --fw-regular:   400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
+  --fw-extrabold: 800;
+  --fw-black:     900;
+
+  /* ── Spacing & layout ── */
+  --container:  1180px;
+  --pad:        1.5rem;
+
+  --r-sm:   6px;
+  --r-md:   12px;
+  --r-lg:   20px;
+  --r-xl:   32px;
+  --r-full: 9999px;
+
+  --shadow-sm: 0 1px 6px rgba(45,40,32,0.06);
+  --shadow-md: 0 4px 20px rgba(45,40,32,0.10);
+  --shadow-lg: 0 12px 40px rgba(45,40,32,0.13);
+
+  --transition: 0.22s ease;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  font-weight: var(--fw-regular);
+  color: var(--text-body);
+  background: var(--cream);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+ul, ol { list-style: none; }
+button { cursor: pointer; font-family: var(--font-body); border: none; background: none; }
+input, textarea, select { font-family: var(--font-body); }
+
+/* ── Typography ── */
+h1, h2, h3, h4 {
+  font-family: var(--font-heading);
+  font-weight: var(--fw-bold);
+  line-height: 1.12;
+  color: var(--text-heading);
+  letter-spacing: -0.01em;
+}
+h1 { font-size: clamp(2rem, 5vw, 3.25rem); font-weight: var(--fw-extrabold); }
+h2 { font-size: clamp(1.65rem, 3.2vw, 2.6rem); }
+h3 { font-size: clamp(1rem, 1.8vw, 1.3rem); }
+
+p {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--text-body);
+}
+
+/* ── Layout ── */
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+.section    { padding: 88px 0; }
+.section--sm { padding: 60px 0; }
+
+/* ── Overline ── */
+.overline {
+  font-family: var(--font-heading);
+  font-size: 0.68rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.85rem;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: var(--font-heading);
+  font-weight: var(--fw-semibold);
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+  padding: 13px 26px;
+  border-radius: var(--r-md);
+  border: 2px solid transparent;
+  transition: background var(--transition), color var(--transition),
+              border-color var(--transition), box-shadow var(--transition),
+              transform var(--transition);
+  white-space: nowrap;
+  cursor: pointer;
+  line-height: 1;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: none; }
+
+/* Olive/dark green — primary CTA */
+.btn--olive {
+  background: var(--olive);
+  color: var(--white);
+  border-color: var(--olive);
+}
+.btn--olive:hover {
+  background: var(--olive-hover);
+  border-color: var(--olive-hover);
+  box-shadow: 0 6px 20px rgba(61,79,42,0.28);
+}
+
+/* Outline dark */
+.btn--outline {
+  background: transparent;
+  color: var(--text-heading);
+  border-color: var(--text-heading);
+}
+.btn--outline:hover {
+  background: var(--text-heading);
+  color: var(--white);
+}
+
+/* Outline white */
+.btn--outline-white {
+  background: transparent;
+  color: var(--white);
+  border-color: rgba(255,255,255,0.6);
+}
+.btn--outline-white:hover {
+  background: var(--white);
+  color: var(--text-heading);
+  border-color: var(--white);
+}
+
+.btn--lg { padding: 16px 32px; font-size: 0.92rem; }
+
+/* ── Divider ── */
+.divider { height: 1px; background: var(--border); }
+
+/* ── Page placeholder (empty pages) ── */
+.page-placeholder {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.page-placeholder::after {
+  content: 'Content coming soon';
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  :root { --pad: 1.1rem; }
+  .section { padding: 60px 0; }
+}

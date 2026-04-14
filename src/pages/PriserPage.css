@@ -1,0 +1,658 @@
+/* ================================================================
+   PriserPage.css  —  Priser (Pricing) page styles
+   Follows the global palette & typography from styles/index.css
+   ================================================================ */
+
+/* ── 1. Hero ── */
+.priser-hero {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #2D2820;
+}
+
+.priser-hero__img-placeholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #3a3228 0%, #2D2820 60%, #1e1a16 100%);
+  z-index: 0;
+}
+
+.priser-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(45, 40, 32, 0.62);
+  z-index: 1;
+}
+
+.priser-hero__content {
+  position: relative;
+  z-index: 2;
+  padding-top: 100px;
+  padding-bottom: 80px;
+  max-width: 720px;
+}
+
+.priser-hero__title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.6rem, 6vw, 4rem);
+  font-weight: var(--fw-extrabold);
+  color: var(--white);
+  margin-bottom: 0.6rem;
+  line-height: 1.06;
+}
+
+.priser-hero__lead {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-weight: var(--fw-semibold);
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 1.25rem;
+  line-height: 1.4;
+}
+
+.priser-hero__sub {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.8;
+  max-width: 600px;
+}
+
+/* ── 2. Vi er her for at hjælpe dig ── */
+.priser-help__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.priser-help__image {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--cream-dark);
+}
+
+.priser-help__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.priser-help__copy h2 {
+  margin-bottom: 0.5rem;
+}
+
+.priser-help__subtitle {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+.priser-help__copy p {
+  margin-bottom: 1rem;
+  color: var(--text-body);
+}
+
+.priser-help__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 900px) {
+  .priser-help__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ── 3. Vores pakker ── */
+.priser-packages__heading {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.priser-packages__banner-img {
+  width: 100%;
+  max-height: 460px;
+  overflow: hidden;
+  background: var(--cream-dark);
+}
+
+.priser-packages__banner-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.priser-packages__content {
+  padding-top: 3rem;
+  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.priser-packages__price {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  text-align: center;
+  margin-bottom: 2.5rem;
+  letter-spacing: -0.01em;
+}
+
+.priser-packages__box {
+  width: 100%;
+  max-width: 680px;
+}
+
+/* Package includes list */
+.priser-packages__includes h4 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  margin-bottom: 1.25rem;
+}
+
+.priser-packages__includes ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 2.5rem;
+}
+
+.priser-packages__includes li {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+  color: var(--text-body);
+}
+
+.priser-check {
+  color: var(--gold);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* Add-ons table */
+.priser-packages__addons {
+  margin-bottom: 2.5rem;
+}
+
+.priser-packages__addons h4 {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  margin-bottom: 1rem;
+}
+
+.priser-packages__addons table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.priser-packages__addons td {
+  padding: 0.5rem 0;
+  font-size: 0.95rem;
+  color: var(--text-body);
+}
+
+.priser-packages__addons td:first-child {
+  font-weight: var(--fw-medium);
+  width: 60%;
+}
+
+.priser-packages__addons td:last-child {
+  color: var(--text-muted);
+}
+
+.priser-packages__cta {
+  margin-top: 0.5rem;
+  margin-bottom: 3rem;
+  letter-spacing: 0.08em;
+  padding: 14px 40px;
+}
+
+/* ── 4. PRP Behandlinger ── */
+.priser-prp__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.priser-prp__card {
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.priser-prp__img {
+  aspect-ratio: 4 / 3;
+  background: var(--cream-dark);
+  overflow: hidden;
+}
+
+.priser-prp__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.priser-prp__body {
+  padding: 1.75rem;
+}
+
+.priser-prp__body h3 {
+  font-size: 1.1rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  margin-bottom: 0.4rem;
+}
+
+.priser-prp__price {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  margin-bottom: 0.85rem;
+}
+
+.priser-prp__body p:not(.priser-prp__price) {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  line-height: 1.65;
+}
+
+.priser-prp__body .btn {
+  width: 100%;
+  justify-content: center;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 680px) {
+  .priser-prp__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── 5. Hår-banner ── */
+.priser-hair-banner {
+  position: relative;
+  min-height: 300px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.priser-hair-banner__img-placeholder {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #1e1a16 0%, #2a2420 100%);
+  z-index: 0;
+}
+
+.priser-hair-banner__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(30, 26, 22, 0.55);
+  z-index: 1;
+}
+
+.priser-hair-banner__content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.priser-hair-banner__content p {
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+  font-weight: var(--fw-semibold);
+  color: rgba(255, 255, 255, 0.88);
+  letter-spacing: 0.04em;
+}
+
+/* ── 6. Nişantaşı ── */
+.priser-nisantasi__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.priser-nisantasi__image {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  background: var(--cream-dark);
+}
+
+.priser-nisantasi__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.priser-nisantasi__copy h2 {
+  margin-bottom: 1.5rem;
+}
+
+.priser-nisantasi__copy p {
+  margin-bottom: 1rem;
+  color: var(--text-body);
+}
+
+.priser-nisantasi__copy .btn {
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .priser-nisantasi__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ── 7. Oplev Istanbul ── */
+.priser-istanbul__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: start;
+}
+
+.priser-istanbul__copy h2 {
+  margin-bottom: 1.5rem;
+}
+
+.priser-istanbul__copy p {
+  margin-bottom: 1rem;
+  color: var(--text-body);
+}
+
+.priser-istanbul__copy .btn {
+  margin-top: 1.25rem;
+}
+
+.priser-istanbul__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.priser-istanbul__photos img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  background: var(--cream-dark);
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .priser-istanbul__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ── 8. Hårtransplantation og unikke oplevelser ── */
+.priser-unique {
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.priser-unique__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.priser-unique__copy h2 {
+  margin-bottom: 0.6rem;
+}
+
+.priser-unique__copy h3 {
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-family: var(--font-body);
+}
+
+.priser-unique__copy p {
+  margin-bottom: 1rem;
+  color: var(--text-body);
+}
+
+.priser-unique__copy .btn {
+  margin-top: 1.25rem;
+}
+
+.priser-unique__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.priser-unique__photos img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  background: var(--cream-dark);
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .priser-unique__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .priser-unique__photos {
+    order: -1;
+  }
+}
+
+/* ── 9. Det perfekte sted ── */
+.priser-perfect__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.priser-perfect__copy h2 {
+  margin-bottom: 0.6rem;
+}
+
+.priser-perfect__copy h3 {
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-family: var(--font-body);
+}
+
+.priser-perfect__copy p {
+  margin-bottom: 1rem;
+  color: var(--text-body);
+}
+
+.priser-perfect__photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.priser-perfect__photos img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--r-md);
+  background: var(--cream-dark);
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .priser-perfect__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ── 10. Drengetur til Istanbul ── */
+.priser-drengetur {
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.priser-drengetur__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.priser-drengetur__copy h2 {
+  margin-bottom: 0.6rem;
+}
+
+.priser-drengetur__copy h3 {
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-family: var(--font-body);
+}
+
+.priser-drengetur__copy p {
+  margin-bottom: 1rem;
+  color: var(--text-body);
+}
+
+.priser-drengetur__photo {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--cream-dark);
+}
+
+.priser-drengetur__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .priser-drengetur__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ── 11. Hårtransplantation med danske klienter ── */
+.priser-danish__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.priser-danish__copy h2 {
+  margin-bottom: 0.6rem;
+}
+
+.priser-danish__copy h3 {
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  font-family: var(--font-body);
+}
+
+.priser-danish__copy p {
+  margin-bottom: 1rem;
+  color: var(--text-body);
+}
+
+.priser-danish__photo {
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--cream-dark);
+}
+
+.priser-danish__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+@media (max-width: 900px) {
+  .priser-danish__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+}
+
+/* ── 12. Din tryghed (dark CTA) ── */
+.priser-trust {
+  background: #0e0c0a;
+  padding: 88px 0;
+}
+
+.priser-trust__content {
+  max-width: 860px;
+}
+
+.priser-trust__content h2 {
+  color: var(--white);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  margin-bottom: 1rem;
+}
+
+.priser-trust__lead {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 1.05rem;
+  font-weight: var(--fw-medium);
+  margin-bottom: 1.5rem;
+  line-height: 1.6;
+}
+
+.priser-trust__content p:not(.priser-trust__lead) {
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+@media (max-width: 768px) {
+  .priser-trust {
+    padding: 60px 0;
+  }
+}

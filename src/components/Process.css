@@ -1,0 +1,141 @@
+/* ── Process ── */
+.process__header {
+  margin-bottom: 56px;
+}
+
+.process__heading {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--text-heading);
+}
+
+/* Image + steps layout */
+.process__body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+  margin-bottom: 56px;
+}
+
+/* Image placeholder */
+.process__img-placeholder {
+  background: var(--cream-dark);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  aspect-ratio: 4 / 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--text-muted);
+}
+
+.process__img-placeholder p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Replace placeholder with real img: */
+.process__img-wrap img {
+  width: 100%;
+  border-radius: var(--r-lg);
+  object-fit: cover;
+  aspect-ratio: 4 / 5;
+}
+
+/* Steps list */
+.process__steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.pstep {
+  display: flex;
+  gap: 1.25rem;
+  position: relative;
+}
+
+.pstep__track {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  width: 40px;
+}
+
+.pstep__num {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-dark);
+  background: var(--white);
+  color: var(--text-heading);
+  font-family: var(--font-heading);
+  font-size: 0.88rem;
+  font-weight: var(--fw-bold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pstep__line {
+  width: 1px;
+  flex: 1;
+  min-height: 32px;
+  background: var(--border);
+  margin: 6px 0;
+}
+
+.pstep__content {
+  padding-bottom: 2.25rem;
+}
+
+.pstep:last-child .pstep__content { padding-bottom: 0; }
+
+.pstep__title {
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  margin-bottom: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.pstep__body {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.7;
+}
+
+/* CTA */
+.process__cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: center;
+}
+
+.process__cta-label {
+  font-family: var(--font-heading);
+  font-size: 0.82rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .process__body {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .process__img-placeholder {
+    aspect-ratio: 16 / 9;
+    max-height: 280px;
+  }
+}

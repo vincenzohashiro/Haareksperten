@@ -1,0 +1,86 @@
+/* ── Benefits ── */
+.benefits__header {
+  max-width: 560px;
+  margin-bottom: 64px;
+}
+
+.benefits__title {
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+
+.benefits__sub {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+/* Grid — 3 cols desktop, 2 tablet, 1 mobile */
+.benefits__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5px;
+  background: var(--border);
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+/* Card */
+.bcard {
+  background: var(--off-white);
+  padding: 2.5rem 2.25rem;
+  transition: background var(--transition);
+  position: relative;
+}
+
+.bcard:hover {
+  background: var(--white);
+}
+
+.bcard::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.bcard:hover::after {
+  width: 100%;
+}
+
+.bcard__num {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  margin-bottom: 1.1rem;
+}
+
+.bcard__title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: var(--fw-bold);
+  color: var(--black);
+  margin-bottom: 0.65rem;
+  line-height: 1.25;
+}
+
+.bcard__body {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .benefits__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 540px) {
+  .benefits__grid { grid-template-columns: 1fr; }
+  .bcard { padding: 2rem 1.5rem; }
+}

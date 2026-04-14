@@ -1,0 +1,76 @@
+/* ── Before / After ── */
+.beforeafter__heading {
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: var(--fw-extrabold);
+  color: var(--text-heading);
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+/* 3 columns, each pair side-by-side */
+.beforeafter__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.ba-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+/* Placeholder images — replace with <img> tags when real photos available */
+.ba-img {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: var(--cream);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0.5rem;
+}
+
+.ba-img--before { background: var(--cream-dark); }
+.ba-img--after  { background: #D8E8D0; }
+
+.ba-img__label {
+  font-family: var(--font-heading);
+  font-size: 0.62rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: rgba(255,255,255,0.7);
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+}
+
+/* For real images */
+.ba-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.beforeafter__quote {
+  text-align: center;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  font-style: italic;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+@media (max-width: 900px) {
+  .beforeafter__grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 540px) {
+  .beforeafter__grid { grid-template-columns: 1fr; }
+}

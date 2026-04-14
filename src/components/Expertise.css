@@ -1,0 +1,86 @@
+/* ── Expertise ── */
+.expertise__inner {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0 5rem;
+  align-items: center;
+}
+
+.expertise__left { padding-right: 2.5rem; }
+
+.expertise__heading {
+  font-size: clamp(1.5rem, 2.8vw, 2.2rem);
+  line-height: 1.18;
+  margin-bottom: 1.1rem;
+  color: var(--text-heading);
+}
+
+.expertise__body {
+  font-size: 0.92rem;
+  color: var(--text-body);
+  line-height: 1.8;
+}
+
+/* Vertical divider */
+.expertise__inner::after {
+  content: '';
+  display: block;
+  width: 1px;
+  background: var(--border);
+  align-self: stretch;
+}
+
+/* Stats 2×2 grid */
+.expertise__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  padding-left: 2.5rem;
+}
+
+.exp-stat {
+  padding: 2.25rem 1.5rem;
+  border-bottom: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+}
+.exp-stat:nth-child(2n) { border-right: none; }
+.exp-stat:nth-child(3),
+.exp-stat:nth-child(4) { border-bottom: none; }
+
+.exp-stat__value {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: var(--fw-extrabold);
+  color: var(--gold);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.45rem;
+}
+
+.exp-stat__label {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-body);
+  line-height: 1.4;
+}
+
+/* ── Responsive ── */
+@media (max-width: 860px) {
+  .expertise__inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .expertise__inner::after { display: none; }
+  .expertise__left { padding-right: 0; }
+  .expertise__stats { padding-left: 0; border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; }
+  .exp-stat { border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+}
+
+@media (max-width: 480px) {
+  .expertise__stats { grid-template-columns: 1fr; }
+  .exp-stat { border-right: none; }
+  .exp-stat:nth-child(4) { border-bottom: none; }
+  .exp-stat:nth-child(3) { border-bottom: 1px solid var(--border); }
+}

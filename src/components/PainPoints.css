@@ -1,0 +1,73 @@
+/* ── Pain Points ── */
+.painpoints {
+  background: var(--off-white);
+}
+
+.painpoints__heading {
+  text-align: center;
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: var(--fw-extrabold);
+  color: var(--text-heading);
+  margin-bottom: 56px;
+  line-height: 1.15;
+}
+
+/* 3-col grid */
+.painpoints__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+/* Card */
+.ppcard {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 2.75rem 2.25rem 2.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.ppcard:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+
+.ppcard__icon {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+}
+
+.ppcard__title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
+.ppcard__body {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .painpoints__grid { grid-template-columns: 1fr; gap: 1rem; }
+  .ppcard { padding: 2rem 1.5rem; }
+}
+
+@media (min-width: 769px) and (max-width: 900px) {
+  .painpoints__grid { grid-template-columns: repeat(2, 1fr); }
+  .painpoints__grid .ppcard:last-child { grid-column: 1 / -1; max-width: 380px; margin: 0 auto; }
+}

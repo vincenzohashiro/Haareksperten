@@ -1,0 +1,41 @@
+/* ── CTA Banner ── */
+.ctabanner {
+  background: var(--beige, #DDD1C1);
+  padding: 72px 0;
+}
+
+.ctabanner__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.ctabanner__heading {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  font-weight: var(--fw-extrabold);
+  color: var(--text-heading);
+  line-height: 1.15;
+}
+
+.ctabanner__right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.ctabanner__sub {
+  font-size: 0.95rem;
+  color: var(--text-body);
+  line-height: 1.75;
+}
+
+@media (max-width: 768px) {
+  .ctabanner__inner {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .ctabanner .btn {
+    align-self: flex-start;
+  }
+}

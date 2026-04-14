@@ -1,0 +1,67 @@
+/* ── Admin shell top bar ── */
+.admin-shell__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 52px;
+  padding: 0 1.5rem;
+  background: #111827;
+  border-bottom: 1px solid #374151;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+}
+
+.admin-shell__bar-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.admin-shell__logo {
+  font-family: var(--font-heading);
+  font-size: 0.85rem;
+  font-weight: var(--fw-bold);
+  color: #2dd4bf;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.admin-shell__tabs {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.admin-shell__tab {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: var(--fw-semibold);
+  color: #9ca3af;
+  border-radius: var(--r-sm);
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+}
+
+.admin-shell__tab:hover {
+  background: #1f2937;
+  color: #f9fafb;
+}
+
+.admin-shell__tab.active {
+  background: #2dd4bf20;
+  color: #2dd4bf;
+}
+
+.admin-shell__preview {
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: var(--fw-semibold);
+  color: #6b7280;
+  transition: color var(--transition);
+  text-decoration: none;
+}
+.admin-shell__preview:hover { color: #9ca3af; }

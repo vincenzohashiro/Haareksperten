@@ -1,0 +1,274 @@
+/* ── Settings Page Layout ── */
+.settings-page .admin-page__header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.settings-page__layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: calc(100vh - 80px);
+}
+
+/* Sidebar */
+.settings-page__sidebar {
+  background: var(--white);
+  border-right: 1px solid var(--border);
+  padding: 1.5rem 0;
+  position: sticky;
+  top: 80px;
+  height: calc(100vh - 80px);
+  overflow-y: auto;
+}
+
+.settings-page__nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1.25rem;
+  font-family: var(--font-heading);
+  font-size: 0.8rem;
+  font-weight: var(--fw-semibold);
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: background var(--transition), color var(--transition);
+  border-left: 3px solid transparent;
+}
+
+.settings-page__nav-link:hover {
+  background: var(--off-white);
+  color: var(--text-heading);
+  border-left-color: var(--olive);
+}
+
+/* Content area */
+.settings-page__content {
+  padding: 2rem;
+  max-width: 860px;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* ── Section accordion ── */
+.sf__section {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.sf__section-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1.1rem 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background var(--transition);
+}
+
+.sf__section-head:hover {
+  background: var(--off-white);
+}
+
+.sf__section-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.sf__section-title {
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+  flex: 1;
+}
+
+.sf__section-chevron {
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  transform: rotate(90deg);
+  transition: transform var(--transition);
+  line-height: 1;
+}
+
+.sf__section-chevron.open {
+  transform: rotate(-90deg);
+}
+
+.sf__section-body {
+  padding: 0 1.5rem 1.5rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Form fields ── */
+.sf__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.sf__field:last-child { margin-bottom: 0; }
+
+.sf__label {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.sf__hint {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: -0.1rem;
+  margin-bottom: 0.1rem;
+}
+
+.sf__input {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-md);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-heading);
+  background: var(--off-white);
+  outline: none;
+  transition: border-color var(--transition), box-shadow var(--transition);
+  appearance: none;
+}
+
+.sf__input:focus {
+  border-color: var(--olive);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(61,79,42,0.1);
+}
+
+.sf__input--mono {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+}
+
+.sf__textarea {
+  resize: vertical;
+  min-height: 72px;
+  line-height: 1.6;
+}
+
+.sf__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.sf__group-label {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: var(--fw-extrabold);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin: 1.25rem 0 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* Saved badge */
+.sf__saved-badge {
+  position: absolute;
+  right: 0;
+  top: 0;
+  font-size: 0.7rem;
+  font-weight: var(--fw-bold);
+  color: var(--olive);
+  background: var(--olive-light);
+  padding: 2px 8px;
+  border-radius: var(--r-full);
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Integration notice */
+.sf__integration-notice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: var(--r-md);
+  padding: 0.85rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.sf__integration-notice span { font-size: 1.1rem; flex-shrink: 0; }
+.sf__integration-notice p { font-size: 0.8rem; color: #78350f; line-height: 1.5; }
+.sf__integration-notice code { background: #fef3c7; padding: 1px 5px; border-radius: 3px; font-family: monospace; }
+
+/* Danger zone */
+.sf__danger-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.sf__danger-card {
+  background: var(--off-white);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.sf__danger-card--red {
+  border-color: #fecaca;
+  background: #fff5f5;
+}
+
+.sf__danger-card h4 {
+  font-size: 0.88rem;
+  font-weight: var(--fw-bold);
+  color: var(--text-heading);
+}
+
+.sf__danger-card p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.sf__import-error {
+  font-size: 0.75rem;
+  color: #c0392b;
+  margin-top: 0.25rem;
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+  .settings-page__layout { grid-template-columns: 1fr; }
+  .settings-page__sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; padding: 0.75rem; gap: 0.25rem; }
+  .settings-page__nav-link { border-left: none; border-bottom: 2px solid transparent; padding: 0.4rem 0.75rem; font-size: 0.72rem; }
+  .settings-page__nav-link:hover { border-bottom-color: var(--olive); }
+  .settings-page__content { padding: 1.25rem; }
+  .sf__row { grid-template-columns: 1fr; }
+  .sf__danger-grid { grid-template-columns: 1fr; }
+}
